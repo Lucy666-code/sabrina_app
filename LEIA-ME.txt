@@ -1,0 +1,12 @@
+COMO INSTALAR O APP NO ANDROID
+
+1) Descompacte este arquivo.
+2) Hospede a pasta de graça (precisa ser um endereço https). O jeito mais simples:
+   abra app.netlify.com/drop no navegador e arraste a pasta inteira para lá.
+   Você recebe um endereço como https://nome-aleatorio.netlify.app
+3) No Chrome do celular, abra esse endereço, toque nos três pontinhos e escolha
+   "Instalar app" (ou "Adicionar à tela inicial"). O ícone aparece na tela e o app abre em tela cheia.
+4) Para levar seus dados do app antigo para o novo: no app antigo, abra o ⚙ Ajustes, toque em "Copiar backup";
+   no app novo, abra o ⚙ Ajustes, cole no campo e toque em "Restaurar backup".
+   (Os arquivos do Vision board não entram no backup. Envie-os de novo.)
+5) Para mudar alguma coisa no app: peça aqui, eu gero a pasta nova e você hospeda de novo no mesmo lugar.
