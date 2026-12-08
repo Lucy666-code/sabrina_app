@@ -26,5 +26,59 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "shortcuts": [
+  {
+   "name": "Bebi água",
+   "short_name": "Bebi água",
+   "description": "Marca mais um copo de água",
+   "url": "./?go=agua",
+   "icons": [
+    {
+     "src": "sc-agua.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Nova tarefa",
+   "short_name": "Nova tarefa",
+   "description": "Abre as tarefas pronta pra escrever",
+   "url": "./?go=tarefa",
+   "icons": [
+    {
+     "src": "sc-tarefa.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Lançar no caixa",
+   "short_name": "Caixa",
+   "description": "Abre o caixa pronto pra lançar",
+   "url": "./?go=caixa",
+   "icons": [
+    {
+     "src": "sc-caixa.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Minha meta",
+   "short_name": "Meta",
+   "description": "Mostra quanto falta pra sua meta",
+   "url": "./?go=meta",
+   "icons": [
+    {
+     "src": "sc-meta.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
  ]
 }

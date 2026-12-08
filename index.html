@@ -1300,7 +1300,7 @@ const EM=/(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)(?:\u200D(?:
 const MX=(root=document.body)=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),Ls=[];let n;while(n=w.nextNode()){const p=n.parentElement;if(p&&!p.closest('.mt,script,style,textarea,option,title,#sp,[contenteditable="true"]')&&EM.test(n.nodeValue))Ls.push(n);EM.lastIndex=0}
 Ls.forEach(n=>{const f=document.createDocumentFragment(),v=n.nodeValue;let i=0;v.replace(EM,(m,o)=>{f.append(v.slice(i,o));const s=document.createElement('span');s.className='mt';s.textContent=m;f.append(s);i=o+m.length;return m});f.append(v.slice(i));n.replaceWith(f)})};
 new MutationObserver(()=>requestAnimationFrame(()=>MX())).observe(document.body,{childList:true,subtree:true,characterData:true});
-(()=>{const sp=$('#sp'),go=()=>{document.body.classList.add('go');sp&&sp.remove()};if(matchMedia('(prefers-reduced-motion:reduce)').matches)return go();const ab=(S.cfg&&S.cfg.ab)||'full';if(ab==='off')return go();sp.addEventListener('click',go);setTimeout(go,ab==='fast'?1700:4400)})();
+(()=>{const sp=$('#sp'),go=()=>{document.body.classList.add('go');sp&&sp.remove()};if(matchMedia('(prefers-reduced-motion:reduce)').matches)return go();const ab=(S.cfg&&S.cfg.ab)||'full';if(ab==='off'||/[?&]go=/.test(location.search))return go();sp.addEventListener('click',go);setTimeout(go,ab==='fast'?1700:4400)})();
 if(!S.shl){S.shl=[{id:'p',name:'Pessoal',items:S.shop||[]},{id:'t',name:'Trabalho',items:[]}];S.sa='p'}
 delete S.shop;Object.defineProperty(S,'shop',{get(){return curList().items},set(v){curList().items=v},configurable:true});
 if(!S.hist)S.hist={};if(!S.chl)S.chl=[];if(!S.cdt)S.cdt={};if(!S.cy)S.cy={cl:28,pl:5,log:{}};if(!S.tr)S.tr=[];if(!S.vb)S.vb=[];if(!S.chat)S.chat=[];
@@ -1776,9 +1776,18 @@ cfnav:b=>{const t=b.dataset.t;let nv=ST.nav||NAVM.slice();if(!ST.nav)nv=[];const
 {const _cl=ACT.close;ACT.close=function(){if(ST.nav&&ST.nav.length!==4)ST.nav=null;else ST.nav=null;return _cl.apply(this,arguments)}}
 {const st=S.cfg.start||'hoje';if(st!=='last'&&IC[st])S.tab=st}
 
+
+/* ---------- v11 · atalhos do ícone (segurar o ícone do app) ---------- */
+const GO=new URLSearchParams(location.search).get('go');
+const goRun=g=>{if(!g)return;try{history.replaceState(null,'',location.pathname)}catch(e){}
+if(g==='agua'){S.tab='hoje';const T=TD();S.water[T]=(S.water[T]||0)+1;save();R();bloop();setTimeout(()=>toast('💧 +1 copo · '+S.water[T]+' hoje'),300)}
+else if(g==='tarefa'){S.tab='tarefas';R();setTimeout(()=>{const e=$('#in-tasks');if(e){e.focus();e.scrollIntoView({block:'center'})}},350)}
+else if(g==='caixa'){S.tab='caixa';CX.v='cx';R();setTimeout(()=>{const e=$('#cxv');if(e){e.scrollIntoView({block:'center'});e.focus()}},350)}
+else if(g==='meta'){S.tab='caixa';CX.v='cx';if(!S.meta||!S.meta.v)ST.meta=1;R();setTimeout(()=>{const e=document.querySelector('.mtb')||$('#mtt');if(e)e.scrollIntoView({block:'center'});if(!S.meta||!S.meta.v){const i=$('#mtt');i&&i.focus()}else toast(metaTxt().replace(/ No seu ritmo.*$/,''))},350)}};
+
 /* =================== fim v4 =================== */
 
-arm();R();
+arm();R();if(typeof GO!=='undefined'&&GO)setTimeout(()=>goRun(GO),60);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
 setTimeout(()=>wxGo(),4000);
 </script><script>if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();setInterval(()=>r.update(),30*6e4)}).catch(()=>{});const had=!!navigator.serviceWorker.controller;let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||!had)return;rl=1;if(performance.now()<30000)location.reload()})})</script></body></html>
