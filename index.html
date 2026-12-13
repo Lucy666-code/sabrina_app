@@ -2366,6 +2366,24 @@ ntQueue();setTimeout(()=>ntSync(),2500);
 setTimeout(()=>{if(S.cfg.n17||S.nt.on||!ntSup()||Notification.permission!=='default')return;const tryAsk=()=>{if($('#md').innerHTML||document.querySelector('#spx:not([hidden])')){setTimeout(tryAsk,4000);return}
 $('#md').innerHTML=`<div class="ov c"><div class="sheet"><h3>LEMBRETES NO CELULAR</h3><div class="hint" style="font-size:15px;line-height:1.5;margin:6px 0 14px">Quer que eu te avise da água, das tarefas com horário, da agenda, das contas e do ciclo, mesmo com o app fechado? Dá pra marcar o copo d’água direto na notificação.</div><div class="two"><button class="btn" data-a="ntNo">Agora não</button><button class="btn p" data-a="ntAsk">🔔 Quero</button></div></div></div>`};tryAsk()},9000);
 
+
+/* ---------- v18 · voltar pra aba anterior (botão na tela + botão nativo do Android) ---------- */
+const HS=[];let HLAST=S.tab,HBACK=0,HGUARD=0,HIGN=0;
+const hMod=()=>!!$('#md').innerHTML;
+const hGuard=()=>{if(!HGUARD&&(HS.length||hMod())){HGUARD=1;try{history.pushState({sb:1},'')}catch(e){}}};
+const hBtn=()=>{let b=document.getElementById('bkb');if(!b){b=document.createElement('button');b.id='bkb';b.setAttribute('aria-label','Voltar');b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.addEventListener('click',e=>{e.stopPropagation();hBack(1)});document.body.appendChild(b)}
+const n=document.querySelector('nav');b.style.bottom=((n&&n.offsetHeight)||64)+14+'px';const on=HS.length>0&&!hMod();b.classList.toggle('on',on);if(on)b.title='Voltar pra '+cap(TABN[HS[HS.length-1]]||HS[HS.length-1])};
+const hBack=fromBtn=>{let did=0;if(hMod()){try{ACT.close()}catch(e){$('#md').innerHTML=''}did=1}
+else if(HS.length){S.tab=HS.pop();HBACK=1;try{ST.addl=ST.ren=ST.cd=ST.tkc=0}catch(e){}scrollTo(0,0);R();did=1;try{tick()}catch(e){}}
+if(fromBtn){if(!HS.length&&!hMod()&&HGUARD){HGUARD=0;HIGN=1;history.back()}}else{HGUARD=0;hGuard()}
+hBtn();return did};
+{const R0=R;R=function(){if(S.tab!==HLAST){if(!HBACK&&HLAST&&V[HLAST]){const i=HS.lastIndexOf(S.tab);if(i>=0)HS.length=i;else{HS.push(HLAST);if(HS.length>30)HS.shift()}}HBACK=0;HLAST=S.tab}
+R0.apply(this,arguments);hGuard();hBtn()}}
+addEventListener('popstate',()=>{if(HIGN){HIGN=0;return}HGUARD=0;hBack(0)});
+new MutationObserver(()=>{hGuard();hBtn()}).observe($('#md'),{childList:true});
+{const st=document.createElement('style');st.textContent=`#bkb{position:fixed;left:14px;z-index:25;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;padding:0;color:#fff;background:rgba(20,14,36,.72);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(0,0,0,.45);opacity:0;transform:scale(.6) translateX(-8px);pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.9,.3,1.3)}#bkb.on{opacity:1;transform:none;pointer-events:auto}#bkb:active{transform:scale(.9)}body.kb #bkb{display:none}`;document.head.appendChild(st)}
+addEventListener('resize',()=>hBtn());
+
 /* =================== fim v4 =================== */
 
 arm();R();if(typeof GO!=='undefined'&&GO)setTimeout(()=>goRun(GO),60);
