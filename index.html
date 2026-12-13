@@ -1504,7 +1504,7 @@ function editNote(i){const n=i<0?{t:'',b:'',cat:'Ideias',pin:0}:S.notes[i];$('#m
 function showWater(){if($('#md').innerHTML)return;snd(784,.15,.05,'sine');snd(1047,.25,.05,'sine',.12);$('#md').innerHTML=`<div class="ov c"><div class="sheet"><h3>HORA DE BEBER ÁGUA</h3><div><div class="dp"></div><div class="gl"><i></i></div></div><div class="two"><button class="btn" data-a="close">Depois</button><button class="btn g" data-a="wd1">Bebi! 💧</button></div></div></div>`}
 let U=null;const toast=(m,undo)=>{let t=document.getElementById('tst');if(!t){t=document.createElement('div');t.id='tst';document.body.appendChild(t)}t.innerHTML='<span>'+esc(m)+'</span>'+(undo?'<button data-a="undo">Desfazer</button>':'');t.className='on';clearTimeout(toast.h);toast.h=setTimeout(()=>{t.className='';U=null},5500)};
 const keep=m=>{U=JSON.stringify(S);toast(m,1)};
-let WT;const arm=()=>{clearInterval(WT);if(S.int&&!(S.nt&&S.nt.on&&S.nt.agua&&typeof Notification!=='undefined'&&Notification.permission==='granted'))WT=setInterval(()=>{if(!document.hidden)showWater()},S.int*6e4)};
+let WT;const arm=()=>{clearInterval(WT);if(S.int&&!(S.nt&&S.nt.on&&S.nt.agua&&typeof Notification!=='undefined'&&Notification.permission==='granted'))WT=setInterval(()=>{if(window.ntLocal)ntLocal();else if(!document.hidden)showWater()},S.int*6e4)};
 const ACT={undo:()=>{if(!U)return;const o=JSON.parse(U);U=null;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,o);const t=document.getElementById('tst');if(t)t.className='';bloop();R()},
 tkold:()=>{ST.old=ST.old?0:1;ST.tkc=0;R()},tkclr:()=>{if(!ST.tkc){ST.tkc=1;R();return}const T=TD();keep('Concluídas antigas apagadas');S.tasks=S.tasks.filter(x=>!(x.d&&x.d<T));ST.tkc=0;ST.old=0;R()},
 tab:b=>{S.tab=b.dataset.t;ST.addl=ST.ren=ST.cd=ST.tkc=0;virt=0;scrollTo(0,0);R()},mute:()=>{S.mute=S.mute?0:1;R()},wd:b=>{S.wd=+b.dataset.i;R()},
@@ -2330,9 +2330,9 @@ const ntQ=()=>{if(!S.nt||!S.nt.on)return;clearTimeout(NTT);NTT=setTimeout(()=>nt
 {const b0=window.bkM;window.bkM=()=>{try{b0&&b0()}catch(e){}try{ntQ()}catch(e){}}}
 const ntQueue=async()=>{try{const q=await idbGet('NQ');if(!q||!q.length)return;await idbPut('NQ',[]);let c=0;q.forEach(x=>{if(x&&x.k==='agua'&&x.d){S.water[x.d]=(S.water[x.d]||0)+1;c++}});if(c){save();R();toast('💧 +'+c+(c>1?' copos':' copo')+' pela notificação · '+(S.water[TD()]||0)+' hoje')}}catch(e){}};
 const ntTest=async()=>{try{const r=await fetch(NW+'/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:ntId()})}),j=await r.json().catch(()=>({}));
-if(r.ok&&j.ok)toast('🔔 Mandei. Deve chegar em segundos.');else if(j.erro==='sem-aparelho'||j.erro==='vencida'){NSIG='';await ntSync(true);toast('Reconectei. Toca em teste de novo.')}else toast('Não chegou no servidor. Confere a internet.')}catch(e){toast('Sem internet agora.')}};
+if(r.ok&&j.ok)toast('🔔 Mandei. Olha a barra de notificações do celular.');else if(j.erro==='sem-aparelho'||j.erro==='vencida'){NSIG='';await ntSync(true);toast('Reconectei. Toca em teste de novo.')}else toast('Não chegou no servidor. Confere a internet.')}catch(e){toast('Sem internet agora.')}};
 Object.assign(ACT,{
-ntOn:async()=>{if(S.nt.on&&ntSup()&&Notification.permission==='granted'){S.nt.on=0;save();arm();CFGUI();
+ntOn:async()=>{if(S.nt.on&&ntSup()&&Notification.permission==='granted'){S.nt.on=0;S.cfg.n17='off';save();arm();CFGUI();
 fetch(NW+'/off',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:ntId()})}).catch(()=>{});
 try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription();s&&await s.unsubscribe()}catch(e){}toast('Notificações desligadas');return}
 if(!ntSup()){toast('Esse navegador não aceita. Abra pelo ícone do app no Android.');return}
@@ -2342,7 +2342,7 @@ S.nt.on=1;S.cfg.n17=1;save();arm();NST.err='';CFGUI();await ntSync(true);if(!NST
 nts:b=>{const k=b.dataset.k,v=b.dataset.v;if(v!==undefined)S.nt[k]=+v;else S.nt[k]=S.nt[k]?0:1;save();CFGUI();ntQ()},
 ntTest:()=>ntTest(),
 ntAsk:()=>{$('#md').innerHTML='';ACT.ntOn()},
-ntNo:()=>{S.cfg.n17=1;save();$('#md').innerHTML='';toast('Tá bom. Dá pra ligar depois em Ajustes › Notificações.')}});
+ntNo:()=>{S.cfg.n17=Date.now();save();$('#md').innerHTML='';toast('Tá bom. Dá pra ligar depois em Ajustes › Notificações.')}});
 const CFGN=()=>{const n=S.nt,sup=ntSup(),perm=sup?Notification.permission:'x',on=n.on&&perm==='granted';
 const sw=(t,k,sub)=>`<div class="cr tw"><b>${t}${sub?`<small class="cfsm">${sub}</small>`:''}</b><button class="sw${n[k]?' on':''}" data-a="nts" data-k="${k}"><i></i></button></div>`;
 const op=(k,v,l)=>`<button class="op${+n[k]===v?' a':''}" data-a="nts" data-k="${k}" data-v="${v}">${l}</button>`,hh=m=>m%60?Math.floor(m/60)+'h'+String(m%60).padStart(2,'0'):m/60+'h';
@@ -2362,9 +2362,12 @@ if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){ntQueue();ntQ()}});
 addEventListener('online',()=>ntQ());
 ntQueue();setTimeout(()=>ntSync(),2500);
-/* convite 1x: só pede permissão depois de um toque dela */
-setTimeout(()=>{if(S.cfg.n17||S.nt.on||!ntSup()||Notification.permission!=='default')return;const tryAsk=()=>{if($('#md').innerHTML||document.querySelector('#spx:not([hidden])')){setTimeout(tryAsk,4000);return}
-$('#md').innerHTML=`<div class="ov c"><div class="sheet"><h3>LEMBRETES NO CELULAR</h3><div class="hint" style="font-size:15px;line-height:1.5;margin:6px 0 14px">Quer que eu te avise da água, das tarefas com horário, da agenda, das contas e do ciclo, mesmo com o app fechado? Dá pra marcar o copo d’água direto na notificação.</div><div class="two"><button class="btn" data-a="ntNo">Agora não</button><button class="btn p" data-a="ntAsk">🔔 Quero</button></div></div></div>`};tryAsk()},9000);
+/* convite: aparece ao abrir até ela responder (Agora não = some por 1 dia); se o celular já deu permissão, liga sozinho */
+const ntInvite=()=>{if(S.nt.on||!ntSup()||Notification.permission!=='default'||$('#md').innerHTML||document.getElementById('spx'))return false;
+$('#md').innerHTML=`<div class="ov c"><div class="sheet"><h3>LEMBRETES NO CELULAR</h3><div class="hint" style="font-size:15px;line-height:1.5;margin:6px 0 14px">Quer receber os lembretes de água, tarefas, agenda, contas e ciclo como notificação do celular, mesmo com o app fechado?</div><div class="two"><button class="btn" data-a="ntNo">Agora não</button><button class="btn p" data-a="ntAsk">🔔 Quero</button></div></div></div>`;return true};
+window.ntLocal=()=>{if(ntOnNow())return;if(ntSup()&&Notification.permission==='granted'){navigator.serviceWorker.ready.then(r=>{const c=S.water[TD()]||0;r.showNotification('Hora de beber água',{body:c?c+' de 8 copos hoje. Bora mais um?':'Começa com um copo d’água.',icon:'icon-192.png',badge:'icon-192.png',tag:'sabrina-'+Date.now(),data:{go:'hoje'}})}).catch(()=>{})}else if(!document.hidden&&!ntInvite())showWater()};
+setTimeout(()=>{if(ntSup()&&Notification.permission==='granted'&&!S.nt.on&&S.cfg.n17!=='off'){S.nt.on=1;save();arm();ntSync(true);return}
+if((+S.cfg.n17||0)>Date.now()-20*36e5)return;const tryAsk=()=>{if($('#md').innerHTML||document.getElementById('spx')){setTimeout(tryAsk,4000);return}ntInvite()};tryAsk()},6000);
 
 
 /* ---------- v18 · voltar pra aba anterior (botão na tela + botão nativo do Android) ---------- */
