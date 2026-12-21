@@ -2390,7 +2390,11 @@ addEventListener('resize',()=>hBtn());
 /* ---------- v20 · Muse (Meta): lê e escreve tarefas, agenda, água, caixa e meta. Diário, ciclo e livro NÃO saem do celular ---------- */
 const MZ={st:'',t:+localStorage.getItem('sbMzT')||0,sig:'',busy:0,tm:0};
 const mzKey=()=>localStorage.getItem('sbMz')||'';
-{const u=new URLSearchParams(location.search),k=u.get('muse');if(k&&/^[A-Za-z0-9_-]{20,100}$/.test(k)){localStorage.setItem('sbMz',k);setTimeout(()=>toast('🤖 Muse ligado ao app'),1800)}if(k!=null){u.delete('muse');try{history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:'')+location.hash)}catch(e){}}}
+const mzOk=v=>/^[A-Za-z0-9_-]{20,100}$/.test(v||'');
+const mzTxt=()=>{const c=localStorage.getItem('sbMzC');return c?'Crie um Custom Connector chamado "Meu app" para este servidor MCP remoto:\n'+NW+'/mcp/'+c+'\nTransporte: Streamable HTTP. Autenticação: nenhuma (a senha já está no endereço).\nDepois liste as ferramentas e chame resumo_do_dia pra testar.':''};
+const mzSheet=()=>{if($('#md').innerHTML||document.getElementById('spx')){setTimeout(mzSheet,1500);return}
+$('#md').innerHTML=`<div class="ov c"><div class="sheet"><h3>🤖 MUSE LIGADO</h3><div class="hint" style="font-size:15px;line-height:1.5;margin:6px 0 14px">Falta só um toque: copie o texto, abra o <b>Muse</b>, comece uma conversa nova e cole.</div><button class="btn p" style="width:100%" data-a="mzCopy">📋 Copiar texto pro Muse</button><button class="btn" style="width:100%;margin-top:8px" data-a="close">Depois</button></div></div>`};
+{const u=new URLSearchParams(location.search),k=u.get('muse'),c=u.get('mc');if(mzOk(c))localStorage.setItem('sbMzC',c);if(mzOk(k)){localStorage.setItem('sbMz',k);setTimeout(mzOk(c)?mzSheet:()=>toast('🤖 Muse ligado ao app'),1800)}if(k!=null||c!=null){u.delete('muse');u.delete('mc');try{history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:'')+location.hash)}catch(e){}}}
 const mzN=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
 const mzFoto=()=>{const T=TD(),a14=ad(T,-14),a7=ad(T,-7),a120=ad(T,-120),ym=T.slice(0,7);
 const tasks=(S.tasks||[]).filter(x=>x&&(!x.d||x.d>=a14)).slice(-400).map(x=>({t:String(x.t||'').slice(0,200),d:x.d||'',tm:x.tm||''}));
@@ -2428,12 +2432,14 @@ setInterval(()=>{if(!document.hidden)mzSync()},6e4);
 setTimeout(()=>mzSync(),3000);
 const CFGM=()=>{const k=mzKey(),hm=MZ.t?new Date(MZ.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
 let h=`<div class="cfh mzb">🤖 Muse</div>`;
-if(k)h+=`<div class="cr tw"><b>Ligado ao Muse<small class="cfsm">${MZ.st?'⚠️ '+esc(MZ.st):'O Muse vê e anota tarefas, agenda, água, caixa e meta'+(hm?' · atualizado '+hm:'')}. Diário, ciclo e livro ficam só aqui.</small></b><button class="sw on" data-a="mzOff"><i></i></button></div><button class="btn" style="width:100%;margin:8px 0" data-a="mzNow">↻ Atualizar agora</button>`;
+if(k)h+=`<div class="cr tw"><b>Ligado ao Muse<small class="cfsm">${MZ.st?'⚠️ '+esc(MZ.st):'O Muse vê e anota tarefas, agenda, água, caixa e meta'+(hm?' · atualizado '+hm:'')}. Diário, ciclo e livro ficam só aqui.</small></b><button class="sw on" data-a="mzOff"><i></i></button></div><button class="btn" style="width:100%;margin:8px 0" data-a="mzNow">↻ Atualizar agora</button>${localStorage.getItem('sbMzC')?'<button class="btn" style="width:100%;margin:0 0 8px" data-a="mzCopy">📋 Copiar texto pro Muse</button>':''}`;
 else h+=`<div class="cr"><b>Ligar ao Muse<small class="cfsm">Cole o código que o Nickolas mandou (ou abra o link dele uma vez).</small></b></div><div class="two" style="margin:6px 0 10px"><input id="mzk" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="código do Muse" style="font-size:16px;min-width:0"><button class="btn p" data-a="mzOn">Ligar</button></div>`;
 return h};
-Object.assign(ACT,{mzOn:()=>{const e=$('#mzk'),v=(e&&e.value||'').trim();if(!/^[A-Za-z0-9_-]{20,100}$/.test(v)){toast('Esse código não parece certo');e&&e.focus();return}localStorage.setItem('sbMz',v);MZ.sig='';MZ.st='';toast('🤖 Ligando ao Muse…');CFGUI();mzSync('ui')},
+Object.assign(ACT,{mzOn:()=>{const e=$('#mzk'),v=(e&&e.value||'').trim();if(!mzOk(v)){toast('Esse código não parece certo');e&&e.focus();return}localStorage.setItem('sbMz',v);MZ.sig='';MZ.st='';toast('🤖 Ligando ao Muse…');CFGUI();mzSync('ui')},
 mzOff:()=>{if(!ST.mzx){ST.mzx=1;toast('Toque de novo pra desligar o Muse');setTimeout(()=>{ST.mzx=0},4000);return}ST.mzx=0;localStorage.removeItem('sbMz');MZ.st='';toast('Muse desligado · ele para de ver o app');CFGUI()},
-mzNow:()=>{toast('Atualizando…');mzSync('ui')}});
+mzNow:()=>{toast('Atualizando…');mzSync('ui')},
+mzCopy:()=>{const t=mzTxt();if(!t)return;const ok=()=>{toast('Copiado! Agora abra o Muse e cole numa conversa nova');try{ACT.close()}catch(e){}};
+(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(ok).catch(()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Não consegui copiar')}a.remove()})}});
 
 /* =================== fim v4 =================== */
 
