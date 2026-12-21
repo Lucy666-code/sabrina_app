@@ -2391,7 +2391,7 @@ addEventListener('resize',()=>hBtn());
 const MZ={st:'',t:+localStorage.getItem('sbMzT')||0,sig:'',busy:0,tm:0};
 const mzKey=()=>localStorage.getItem('sbMz')||'';
 const mzOk=v=>/^[A-Za-z0-9_-]{20,100}$/.test(v||'');
-const mzTxt=()=>{const c=localStorage.getItem('sbMzC');return c?'Crie um Custom Connector chamado "Meu app" para este servidor MCP remoto:\n'+NW+'/mcp/'+c+'\nTransporte: Streamable HTTP. Autenticação: nenhuma (a senha já está no endereço).\nDepois liste as ferramentas e chame resumo_do_dia pra testar.':''};
+const mzTxt=()=>{const c=localStorage.getItem('sbMzC');return c?'Crie um Custom Connector (servidor MCP remoto) chamado "Meu app":\nEndereço: '+NW+'/mcp\nChave de API: '+c+'\nTransporte: Streamable HTTP.\nDepois liste as ferramentas e chame resumo_do_dia pra testar.':''};
 const mzSheet=()=>{if($('#md').innerHTML||document.getElementById('spx')){setTimeout(mzSheet,1500);return}
 $('#md').innerHTML=`<div class="ov c"><div class="sheet"><h3>🤖 MUSE LIGADO</h3><div class="hint" style="font-size:15px;line-height:1.5;margin:6px 0 14px">Falta só um toque: copie o texto, abra o <b>Muse</b>, comece uma conversa nova e cole.</div><button class="btn p" style="width:100%" data-a="mzCopy">📋 Copiar texto pro Muse</button><button class="btn" style="width:100%;margin-top:8px" data-a="close">Depois</button></div></div>`};
 {const u=new URLSearchParams(location.search),k=u.get('muse'),c=u.get('mc');if(mzOk(c))localStorage.setItem('sbMzC',c);if(mzOk(k)){localStorage.setItem('sbMz',k);setTimeout(mzOk(c)?mzSheet:()=>toast('🤖 Muse ligado ao app'),1800)}if(k!=null||c!=null){u.delete('muse');u.delete('mc');try{history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:'')+location.hash)}catch(e){}}}
